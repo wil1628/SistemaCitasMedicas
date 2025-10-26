@@ -1,0 +1,142 @@
+﻿Public Class FormPacientes
+    Inherits System.Web.UI.Page
+    Public paciente As New Paciente()
+    Dim db As New DataBaseHelper()
+
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+
+    End Sub
+
+    'Metodo para eliminar paciente
+    Protected Sub gvPacientes_RowDeleting(sender As Object, e As GridViewDeleteEventArgs)
+
+        Try
+            Dim idPaciente As Integer = Convert.ToInt32(gvPacientes.DataKeys(e.RowIndex).Value)
+            db.deletePaciente(idPaciente)
+            e.Cancel = True
+            gvPacientes.DataBind()
+
+        Catch ex As Exception
+
+            lblMensaje.Text = "Error al eliminar el paciente: " & ex.Message
+
+        End Try
+
+    End Sub
+
+    'Metodo para actualizar paciente
+    Protected Sub gvPacientes_RowUpdating(sender As Object, e As GridViewUpdateEventArgs)
+
+        Dim idPaciente As Integer = Convert.ToInt32(gvPacientes.DataKeys(e.RowIndex).Value)
+        Dim paciente As Paciente = New Paciente With {
+            .Nombre = e.NewValues("Nombre"),
+            .Apellido1 = e.NewValues("Apellido1"),
+            .Apellido2 = e.NewValues("Apellido2"),
+            .Correo = e.NewValues("Correo"),
+            .Telefono = e.NewValues("Telefono"),
+            .Direccion = e.NewValues("Direccion"),
+            .IdPaciente = idPaciente
+        }
+
+        db.updatePaciente(paciente)
+        gvPacientes.DataBind()
+        gvPacientes.EditIndex = -1
+
+    End Sub
+
+    Protected Sub gvPacientes_RowEditing(sender As Object, e As GridViewEditEventArgs)
+
+        gvPacientes.EditIndex = e.NewEditIndex
+        gvPacientes.DataBind()
+
+    End Sub
+
+    Protected Sub gvPacientes_SelectedIndexChanged(sender As Object, e As EventArgs)
+
+        Dim row As GridViewRow = gvPacientes.SelectedRow()
+        Dim idPaciente As Integer = Convert.ToInt32(row.Cells(2).Text)
+        Dim paciente As Paciente = New Paciente()
+
+        txtNombre.Text = row.Cells(3).Text
+        txtApellido1.Text = row.Cells(4).Text
+        txtApellido2.Text = row.Cells(5).Text
+        txtCorreo.Text = row.Cells(6).Text
+        txtTelefono.Text = row.Cells(7).Text
+        txtDireccion.Text = row.Cells(8).Text
+
+
+        editando.Value = idPaciente.ToString()
+
+    End Sub
+
+    Protected Sub btnGuardar_Click(sender As Object, e As EventArgs)
+
+        paciente.Nombre = txtNombre.Text
+        paciente.Apellido1 = txtApellido1.Text
+        paciente.Apellido2 = txtApellido2.Text
+        paciente.Correo = txtCorreo.Text
+        paciente.Telefono = txtTelefono.Text
+        paciente.Direccion = txtDireccion.Text
+
+        If db.createPaciente(paciente) Then
+            lblMensaje.Text = "Paciente guardado correctamente."
+            gvPacientes.DataBind()
+            txtNombre.Text = ""
+            txtApellido1.Text = ""
+            txtApellido2.Text = ""
+            txtCorreo.Text = ""
+            txtTelefono.Text = ""
+            txtDireccion.Text = ""
+        Else
+            lblMensaje.Text = "Error al guardar el paciente."
+        End If
+
+        gvPacientes.DataBind()
+
+
+    End Sub
+
+    Protected Sub btnActualizar_Click(sender As Object, e As EventArgs)
+        Try
+            If String.IsNullOrEmpty(editando.Value) Then
+                lblMensaje.Text = "No se encontró el paciente a actualizar."
+                Return
+            End If
+
+            Dim paciente As Paciente = New Paciente With {
+                .Nombre = txtNombre.Text,
+                .Apellido1 = txtApellido1.Text,
+                .Apellido2 = txtApellido2.Text,
+                .Correo = txtCorreo.Text,
+                .Telefono = txtTelefono.Text,
+                .Direccion = txtDireccion.Text,
+                .IdPaciente = editando.Value()
+            }
+
+            db.updatePaciente(paciente)
+            gvPacientes.DataBind()
+            gvPacientes.EditIndex = -1
+
+            'Limpieza
+            txtNombre.Text = ""
+            txtApellido1.Text = ""
+            txtApellido2.Text = ""
+            txtCorreo.Text = ""
+            txtTelefono.Text = ""
+            txtDireccion.Text = ""
+            editando.Value = ""
+
+            lblMensaje.Text = "Paciente actualizado correctamente."
+
+        Catch ex As Exception
+            lblMensaje.Text = "Error al actualizar el paciente: " & ex.Message
+        End Try
+    End Sub
+
+    Protected Sub gvPacientes_RowCancelingEdit(sender As Object, e As GridViewCancelEditEventArgs)
+
+        gvPacientes.EditIndex = -1
+        gvPacientes.DataBind()
+
+    End Sub
+End Class
