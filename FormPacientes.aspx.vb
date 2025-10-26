@@ -71,6 +71,30 @@
 
     Protected Sub btnGuardar_Click(sender As Object, e As EventArgs)
 
+        If String.IsNullOrWhiteSpace(txtNombre.Text) Or
+           String.IsNullOrWhiteSpace(txtApellido1.Text) Or
+           String.IsNullOrWhiteSpace(txtCorreo.Text) Then
+
+            lblMensaje.Text = "Debe completar los campos obligatorios."
+            Return
+        End If
+
+        If Not txtCorreo.Text.Contains("@") Then
+            lblMensaje.Text = "El correo no tiene un formato válido."
+            Return
+        End If
+
+        If Not IsNumeric(txtTelefono.Text) Or txtTelefono.Text.Length <> 8 Then
+            lblMensaje.Text = "El teléfono debe ser numérico y tener 8 dígitos."
+            Return
+        End If
+
+
+        If Not Page.IsValid Then
+            lblMensaje.Text = "Corrija los campos marcados en rojo."
+            Return
+        End If
+
         paciente.Nombre = txtNombre.Text
         paciente.Apellido1 = txtApellido1.Text
         paciente.Apellido2 = txtApellido2.Text
@@ -97,6 +121,25 @@
     End Sub
 
     Protected Sub btnActualizar_Click(sender As Object, e As EventArgs)
+
+        If String.IsNullOrWhiteSpace(txtNombre.Text) Or
+           String.IsNullOrWhiteSpace(txtApellido1.Text) Or
+           String.IsNullOrWhiteSpace(txtCorreo.Text) Then
+
+            lblMensaje.Text = "Debe completar los campos obligatorios."
+            Return
+        End If
+
+        If Not txtCorreo.Text.Contains("@") Then
+            lblMensaje.Text = "El correo no tiene un formato válido."
+            Return
+        End If
+
+        If Not IsNumeric(txtTelefono.Text) Or txtTelefono.Text.Length <> 8 Then
+            lblMensaje.Text = "El teléfono debe ser numérico y tener 8 dígitos."
+            Return
+        End If
+
         Try
             If String.IsNullOrEmpty(editando.Value) Then
                 lblMensaje.Text = "No se encontró el paciente a actualizar."

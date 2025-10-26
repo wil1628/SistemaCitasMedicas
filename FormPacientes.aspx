@@ -15,38 +15,43 @@
                     <div class="col-md-4">
                         <label class="form-label fw-bold">Nombre:</label>
                         <asp:TextBox ID="txtNombre" runat="server" CssClass="form-control" placeholder="Ingrese nombre"></asp:TextBox>
-                        <asp:RequiredFieldValidator ID="rfvNombre" runat="server" ControlToValidate="txtNombre" ErrorMessage="*" ForeColor="Red" />
+                        <asp:RequiredFieldValidator ID="rfvNombre" runat="server" ControlToValidate="txtNombre" ValidationExpression="^[A-Za-zÁÉÍÓÚáéíóúñÑ ]{2,}$"
+                            ErrorMessage="Campo obligatorio, solo texto" ForeColor="Red" />
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-bold">Primer Apellido:</label>
                         <asp:TextBox ID="txtApellido1" runat="server" CssClass="form-control" placeholder="Ingrese primer apellido"></asp:TextBox>
-                        <asp:RequiredFieldValidator ID="rfvApe1" runat="server" ControlToValidate="txtApellido1" ErrorMessage="*" ForeColor="Red" />
+                        <asp:RequiredFieldValidator ID="rfvApe1" runat="server" ControlToValidate="txtApellido1" ValidationExpression="^[A-Za-zÁÉÍÓÚáéíóúñÑ ]{2,}$"
+                            ErrorMessage="Campo obligatorio, solo texto" ForeColor="Red" />
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-bold">Segundo Apellido:</label>
                         <asp:TextBox ID="txtApellido2" runat="server" CssClass="form-control" placeholder="Ingrese segundo apellido"></asp:TextBox>
+                        <asp:RequiredFieldValidator ID="rfvApe2" runat="server" ControlToValidate="txtApellido2" ValidationExpression="^[A-Za-zÁÉÍÓÚáéíóúñÑ ]{2,}$"
+                            ErrorMessage="Campo obligatorio, solo texto" ForeColor="Red" />
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-bold">Correo:</label>
                         <asp:TextBox ID="txtCorreo" runat="server" CssClass="form-control" placeholder="ejemplo@correo.com"></asp:TextBox>
-                        <asp:RequiredFieldValidator ID="rfvCorreo" runat="server" ControlToValidate="txtCorreo" ErrorMessage="*" ForeColor="Red" />
-                        <asp:RegularExpressionValidator ID="revCorreo" runat="server" ControlToValidate="txtCorreo"
-                            ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"
+                        <asp:RequiredFieldValidator ID="rfvCorreo" runat="server" ControlToValidate="txtCorreo" ValidationExpression="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"
                             ErrorMessage="Correo inválido" ForeColor="Red" />
                     </div>
 
                     <div class="col-md-4">
                         <label class="form-label fw-bold">Teléfono:</label>
                         <asp:TextBox ID="txtTelefono" runat="server" CssClass="form-control" placeholder="Ingrese teléfono"></asp:TextBox>
-                        <asp:RequiredFieldValidator ID="rfvTelefono" runat="server" ControlToValidate="txtTelefono" ErrorMessage="*" ForeColor="Red" />
+                        <asp:RequiredFieldValidator ID="rfvTelefono" runat="server" ControlToValidate="txtTelefono" ValidationExpression="^[0-9]{8}$"
+                            ErrorMessage="Debe tener 8 dígitos" ForeColor="Red" />
                     </div>
 
                     <div class="col-md-8">
                         <label class="form-label fw-bold">Dirección:</label>
                         <asp:TextBox ID="txtDireccion" runat="server" CssClass="form-control" placeholder="Ingrese dirección completa"></asp:TextBox>
+                        <asp:RequiredFieldValidator ID="rfvDireccion" runat="server" ControlToValidate="txtDireccion" ValidationExpression="^.{5,}$"
+                            ErrorMessage="Campo obligatorio" ForeColor="Red" />
                     </div>
                 </div>
 
@@ -55,7 +60,8 @@
                     <asp:Button ID="btnActualizar" runat="server" Text="Actualizar" CssClass="btn btn-primary px-4" OnClick="btnActualizar_Click" />
                 </div>
 
-                <asp:Label ID="lblMensaje" runat="server" Text=""></asp:Label>
+                <asp:Label ID="lblMensaje" runat="server" CssClass="alert alert-warning" ></asp:Label>
+
             </div>
         </div>
 
@@ -67,9 +73,7 @@
             <div class="card-body">
                 <asp:GridView ID="gvPacientes" runat="server" AutoGenerateColumns="False" DataKeyNames="IdPaciente" DataSourceID="SqlPacientes"
                     CssClass="table table-striped table-hover table-success" OnRowDeleting="gvPacientes_RowDeleting" OnRowUpdating="gvPacientes_RowUpdating"
-                    OnRowEditing="gvPacientes_RowEditing" OnSelectedIndexChanged="gvPacientes_SelectedIndexChanged" OnRowCancelingEdit="gvPacientes_RowCancelingEdit"
-
-                    >
+                    OnRowEditing="gvPacientes_RowEditing" OnSelectedIndexChanged="gvPacientes_SelectedIndexChanged" OnRowCancelingEdit="gvPacientes_RowCancelingEdit">
                     <Columns>
                         <asp:CommandField ShowSelectButton="True" ControlStyle-CssClass="btn btn-success" />
                         <asp:CommandField ShowEditButton="False" ControlStyle-CssClass="btn btn-primary" />

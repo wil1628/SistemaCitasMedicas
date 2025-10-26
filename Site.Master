@@ -4,7 +4,7 @@
 
 <html lang="es">
 <head runat="server">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%: Page.Title %> - Sistema de Citas Médicas</title>
@@ -13,11 +13,11 @@
         <%: Scripts.Render("~/bundles/modernizr") %>
     </asp:PlaceHolder>
 
-    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <webopt:BundleReference runat="server" Path="~/Content/css" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
 </head>
-<body class="bg-secondary">
+<body style="background-color: #2F4F4F;">
     <form runat="server">
         <asp:ScriptManager runat="server">
             <Scripts>
@@ -59,8 +59,9 @@
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
             <hr />
-            <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - Clínica Salud Integral - Todos los derechos reservados</p>
+            <footer class="mt-5 text-center text-muted small">
+                <hr />
+                <p style="color: #c7c7c7;">&copy; 2025 Clínica Salud Integral - Todos los derechos reservados</p>
             </footer>
         </div>
     </form>
