@@ -182,4 +182,31 @@
         gvPacientes.DataBind()
 
     End Sub
+
+    Protected Sub btnCancelar_Click(sender As Object, e As EventArgs)
+
+        ' Limpiar todos los campos
+        txtNombre.Text = ""
+        txtApellido1.Text = ""
+        txtApellido2.Text = ""
+        txtCorreo.Text = ""
+        txtTelefono.Text = ""
+        txtDireccion.Text = ""
+
+        ' Reiniciar el campo Hidden
+        editando.Value = ""
+
+        ' Ocultar mensajes
+        lblMensaje.Text = ""
+
+        ' Deseleccionar cualquier fila seleccionada en el GridView
+        gvPacientes.SelectedIndex = -1
+
+        ' Cancelar edición si alguna fila estaba en modo edición
+        If gvPacientes.EditIndex <> -1 Then
+            gvPacientes.EditIndex = -1
+            gvPacientes.DataBind()
+        End If
+
+    End Sub
 End Class
