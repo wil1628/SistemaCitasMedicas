@@ -1,4 +1,4 @@
-﻿Public Class Doctore
+﻿Public Class Doctor
 
     'Atributos
     Private _idDoctor As String

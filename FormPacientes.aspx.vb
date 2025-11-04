@@ -1,5 +1,6 @@
 ﻿Public Class FormPacientes
     Inherits System.Web.UI.Page
+
     Public paciente As New Paciente()
     Dim db As New DataBaseHelper()
 
@@ -44,6 +45,7 @@
 
     End Sub
 
+    'Método para editar paciente
     Protected Sub gvPacientes_RowEditing(sender As Object, e As GridViewEditEventArgs)
 
         gvPacientes.EditIndex = e.NewEditIndex
@@ -51,6 +53,7 @@
 
     End Sub
 
+    'Método para seleccionar paciente
     Protected Sub gvPacientes_SelectedIndexChanged(sender As Object, e As EventArgs)
 
         Dim row As GridViewRow = gvPacientes.SelectedRow()
@@ -69,8 +72,9 @@
 
     End Sub
 
+    'Método para guardar paciente
     Protected Sub btnGuardar_Click(sender As Object, e As EventArgs)
-
+        ' Validación de campos obligatorios
         If String.IsNullOrWhiteSpace(txtNombre.Text) Or
            String.IsNullOrWhiteSpace(txtApellido1.Text) Or
            String.IsNullOrWhiteSpace(txtCorreo.Text) Then
@@ -79,17 +83,19 @@
             Return
         End If
 
+        'Validación de formato de correo
         If Not txtCorreo.Text.Contains("@") Then
             lblMensaje.Text = "El correo no tiene un formato válido."
             Return
         End If
 
+        'Validación de campo teléfono
         If Not IsNumeric(txtTelefono.Text) Or txtTelefono.Text.Length <> 8 Then
             lblMensaje.Text = "El teléfono debe ser numérico y tener 8 dígitos."
             Return
         End If
 
-
+        ' Validación de controles de validación
         If Not Page.IsValid Then
             lblMensaje.Text = "Corrija los campos marcados en rojo."
             Return
@@ -120,8 +126,10 @@
 
     End Sub
 
+    'Método para actualizar paciente desde los campos de texto
     Protected Sub btnActualizar_Click(sender As Object, e As EventArgs)
 
+        'Validación de campos obligatorios
         If String.IsNullOrWhiteSpace(txtNombre.Text) Or
            String.IsNullOrWhiteSpace(txtApellido1.Text) Or
            String.IsNullOrWhiteSpace(txtCorreo.Text) Then
@@ -130,11 +138,13 @@
             Return
         End If
 
+        'Validación de formato de correo
         If Not txtCorreo.Text.Contains("@") Then
             lblMensaje.Text = "El correo no tiene un formato válido."
             Return
         End If
 
+        'Validación de campo teléfono
         If Not IsNumeric(txtTelefono.Text) Or txtTelefono.Text.Length <> 8 Then
             lblMensaje.Text = "El teléfono debe ser numérico y tener 8 dígitos."
             Return
@@ -176,6 +186,7 @@
         End Try
     End Sub
 
+    'Método para cancelar edición
     Protected Sub gvPacientes_RowCancelingEdit(sender As Object, e As GridViewCancelEditEventArgs)
 
         gvPacientes.EditIndex = -1
@@ -183,6 +194,7 @@
 
     End Sub
 
+    'Método para cancelar la edición desde los campos de texto
     Protected Sub btnCancelar_Click(sender As Object, e As EventArgs)
 
         ' Limpiar todos los campos
