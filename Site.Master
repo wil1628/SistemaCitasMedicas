@@ -17,7 +17,7 @@
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
 </head>
-<body style="background-color: #2F4F4F;">
+<body style="background-color: #346c6c;">
     <form runat="server">
         <asp:ScriptManager runat="server">
             <Scripts>

@@ -6,6 +6,9 @@
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
 
+        'Boton de actualizar invisible al cargar la página
+        btnActualizar.Visible = False
+
     End Sub
 
     'Metodo para eliminar paciente
@@ -57,18 +60,23 @@
     Protected Sub gvPacientes_SelectedIndexChanged(sender As Object, e As EventArgs)
 
         Dim row As GridViewRow = gvPacientes.SelectedRow()
-        Dim idPaciente As Integer = Convert.ToInt32(row.Cells(2).Text)
+        Dim idPaciente As Integer = Convert.ToInt32(row.Cells(1).Text)
         Dim paciente As Paciente = New Paciente()
 
-        txtNombre.Text = row.Cells(3).Text
-        txtApellido1.Text = row.Cells(4).Text
-        txtApellido2.Text = row.Cells(5).Text
-        txtCorreo.Text = row.Cells(6).Text
-        txtTelefono.Text = row.Cells(7).Text
-        txtDireccion.Text = row.Cells(8).Text
+        txtNombre.Text = row.Cells(2).Text
+        txtApellido1.Text = row.Cells(3).Text
+        txtApellido2.Text = row.Cells(4).Text
+        txtCorreo.Text = row.Cells(5).Text
+        txtTelefono.Text = row.Cells(6).Text
+        txtDireccion.Text = row.Cells(7).Text
 
 
         editando.Value = idPaciente.ToString()
+
+        'Boton de actualizar visible
+        btnActualizar.Visible = True
+        'Boton de guardar invisible
+        btnGuardar.Visible = False
 
     End Sub
 
@@ -218,6 +226,21 @@
         If gvPacientes.EditIndex <> -1 Then
             gvPacientes.EditIndex = -1
             gvPacientes.DataBind()
+        End If
+
+        ' Mostrar el botón de guardar y ocultar el de actualizar
+        btnGuardar.Visible = True
+        btnActualizar.Visible = False
+
+
+    End Sub
+
+    Protected Sub gvPacientes_RowDataBound(sender As Object, e As GridViewRowEventArgs)
+        If e.Row.RowType = DataControlRowType.DataRow Then
+            Dim btnEliminar As LinkButton = CType(e.Row.Cells(8).Controls(0), LinkButton)
+            If btnEliminar.CommandName = "Delete" Then
+                btnEliminar.Attributes.Add("onclick", "return confirm('¿Está seguro que desea eliminar este paciente?');")
+            End If
         End If
 
     End Sub

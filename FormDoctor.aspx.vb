@@ -6,6 +6,9 @@
 
     Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
 
+        'Boton de actualizar invisible al cargar la página
+        btnActualizar.Visible = False
+
     End Sub
 
 
@@ -46,6 +49,10 @@
         Else
             lblMensaje.Text = "Error al agergar el doctor."
         End If
+
+        'Boton de actualizar invisible
+        btnActualizar.Visible = False
+
 
     End Sub
 
@@ -116,6 +123,11 @@
 
         editando.Value = idDoctor.ToString()
 
+        'Boton de actualizar visible
+        btnActualizar.Visible = True
+        'Boton de actualizar visible
+        btnAgregarDoctor.Visible = False
+
     End Sub
 
     Protected Sub btnActualizar_Click(sender As Object, e As EventArgs)
@@ -160,5 +172,42 @@
             lblMensaje.Text = "Error al actualizar el doctor: " & ex.Message
         End Try
 
+    End Sub
+
+    Protected Sub btnCancelar_Click(sender As Object, e As EventArgs)
+
+        ' Limpiar todos los campos
+        txtNombre.Text = ""
+        txtApellido1.Text = ""
+        txtApellido2.Text = ""
+        txtEspecialidad.Text = ""
+
+        ' Reiniciar el campo Hidden
+        editando.Value = ""
+
+        ' Ocultar mensajes
+        lblMensaje.Text = ""
+
+        ' Deseleccionar cualquier fila seleccionada en el GridView
+        gvDoctores.SelectedIndex = -1
+
+        ' Cancelar edición si alguna fila estaba en modo edición
+        If gvDoctores.EditIndex <> -1 Then
+            gvDoctores.EditIndex = -1
+            gvDoctores.DataBind()
+        End If
+
+        ' Mostrar el botón de guardar y ocultar el de actualizar
+        btnAgregarDoctor.Visible = True
+        btnActualizar.Visible = False
+    End Sub
+
+    Protected Sub gvDoctores_RowDataBound(sender As Object, e As GridViewRowEventArgs)
+        If e.Row.RowType = DataControlRowType.DataRow Then
+            Dim btnEliminar As LinkButton = CType(e.Row.Cells(6).Controls(0), LinkButton)
+            If btnEliminar.CommandName = "Delete" Then
+                btnEliminar.Attributes.Add("onclick", "return confirm('¿Está seguro que desea eliminar este doctor?');")
+            End If
+        End If
     End Sub
 End Class
