@@ -8,10 +8,10 @@
     Private _correo As String
     Private _telefono As String
     Private _direccion As String
-
+    Private _idUsuario As Integer
 
     'Constructores
-    Public Sub New(idPaciente As Integer, nombre As String, apellido1 As String, apellido2 As String, correo As String, telefono As String, direccion As String)
+    Public Sub New(idPaciente As Integer, nombre As String, apellido1 As String, apellido2 As String, correo As String, telefono As String, direccion As String, idUsuario As Integer)
         Me.IdPaciente = idPaciente
         _nombre = nombre
         _apellido1 = apellido1
@@ -19,6 +19,7 @@
         _correo = correo
         _telefono = telefono
         _direccion = direccion
+        _idUsuario = idUsuario
     End Sub
 
     Public Sub New()
@@ -88,8 +89,12 @@
             _direccion = value
         End Set
     End Property
-
-
-
-
+    Public Property IdUsuario As Integer
+        Get
+            Return _idUsuario
+        End Get
+        Set(value As Integer)
+            _idUsuario = value
+        End Set
+    End Property
 End Class

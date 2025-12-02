@@ -125,6 +125,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
+    <Content Include="Auth\FormLogin.aspx" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
@@ -145,9 +146,14 @@
     <Content Include="Content\Site.css" />
     <Content Include="Default.aspx" />
     <Content Include="favicon.ico" />
+    <Content Include="FormAgendarCita.aspx" />
+    <Content Include="FormCitas.aspx" />
     <Content Include="FormDoctor.aspx" />
     <Content Include="FormPacientes.aspx" />
+    <Content Include="Auth\FormRegistro.aspx" />
+    <Content Include="FormPerfil.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="Logout.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -216,6 +222,13 @@
       <DependentUpon>About.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="Auth\FormLogin.aspx.designer.vb">
+      <DependentUpon>FormLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Auth\FormLogin.aspx.vb">
+      <DependentUpon>FormLogin.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="Contact.aspx.designer.vb">
       <DependentUpon>Contact.aspx</DependentUpon>
     </Compile>
@@ -224,12 +237,27 @@
       <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="DB\DataBaseHelper.vb" />
+    <Compile Include="DB\UserDB.vb" />
     <Compile Include="Default.aspx.vb">
       <SubType>ASPXCodeBehind</SubType>
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
     <Compile Include="Default.aspx.designer.vb">
       <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormAgendarCita.aspx.designer.vb">
+      <DependentUpon>FormAgendarCita.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormAgendarCita.aspx.vb">
+      <DependentUpon>FormAgendarCita.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="FormCitas.aspx.designer.vb">
+      <DependentUpon>FormCitas.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormCitas.aspx.vb">
+      <DependentUpon>FormCitas.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="FormDoctor.aspx.designer.vb">
       <DependentUpon>FormDoctor.aspx</DependentUpon>
@@ -245,12 +273,35 @@
       <DependentUpon>FormPacientes.aspx</DependentUpon>
       <SubType>ASPXCodebehind</SubType>
     </Compile>
+    <Compile Include="Auth\FormRegistro.aspx.designer.vb">
+      <DependentUpon>FormRegistro.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Auth\FormRegistro.aspx.vb">
+      <DependentUpon>FormRegistro.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
+    <Compile Include="FormPerfil.aspx.designer.vb">
+      <DependentUpon>FormPerfil.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FormPerfil.aspx.vb">
+      <DependentUpon>FormPerfil.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
+    </Compile>
     <Compile Include="Global.asax.vb">
       <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Logout.aspx.designer.vb">
+      <DependentUpon>Logout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Logout.aspx.vb">
+      <DependentUpon>Logout.aspx</DependentUpon>
+      <SubType>ASPXCodebehind</SubType>
     </Compile>
     <Compile Include="Moldes\Cita.vb" />
     <Compile Include="Moldes\Doctor.vb" />
     <Compile Include="Moldes\Paciente.vb" />
+    <Compile Include="Moldes\Rol.vb" />
+    <Compile Include="Moldes\Usuario.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -317,7 +368,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Login\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -95,6 +95,22 @@ Public Class DataBaseHelper
         Return "Paciente actualizado correctamente"
     End Function
 
+    'Obtener todos los pacientes
+    Public Function getAllPacientes() As DataTable
+        Dim dtPacientes As New DataTable()
+        Try
+            Dim sql As String = "SELECT * FROM Pacientes ORDER BY Nombre ASC"
+            Using connection As New SqlConnection(ConnectionString)
+                Using adapter As New SqlDataAdapter(sql, connection)
+                    adapter.Fill(dtPacientes)
+                End Using
+            End Using
+        Catch ex As Exception
+            'Maneja la excepción según sea necesario
+        End Try
+        Return dtPacientes
+    End Function
+
     'Métodos para Doctores
 
     '**********************************************************************
@@ -245,6 +261,109 @@ Public Class DataBaseHelper
 
     End Function
 
+    'Métodos para citas
+    '**********************************************************************
+
+    'Crear cita
+    Public Function createCita(cita As Cita) As Boolean
+        Try
+            Dim sql As String = "INSERT INTO Citas(IdPaciente, IdDoctor, FechaCita, HoraCita, Motivo)
+                                 VALUES(@IdPaciente, @IdDoctor, @FechaCita, @HoraCita, @Motivo)"
+            Dim parameters As New List(Of SqlParameter) From {
+                New SqlParameter("@IdPaciente", cita.IdPaciente),
+                New SqlParameter("@IdDoctor", cita.IdDoctor),
+                New SqlParameter("@FechaCita", cita.FechaCita),
+                New SqlParameter("@HoraCita", cita.HoraCita),
+                New SqlParameter("@Motivo", cita.Motivo)
+            }
+            Using connection As New SqlConnection(ConnectionString)
+                Using command As New SqlCommand(sql, connection)
+                    command.Parameters.AddRange(parameters.ToArray())
+                    connection.Open()
+                    command.ExecuteNonQuery()
+                End Using
+            End Using
+        Catch ex As Exception
+            Return False
+        End Try
+        Return True
+    End Function
+
+    'Eliminar cita
+    Public Function deleteCita(idCita As Integer) As Boolean
+        Try
+            Dim sql As String = "DELETE FROM Citas WHERE IdCita = @IdCita"
+            Dim parameters As New List(Of SqlParameter) From {
+                New SqlParameter("@IdCita", idCita)
+            }
+            Using connection As New SqlConnection(ConnectionString)
+                Using command As New SqlCommand(sql, connection)
+                    command.Parameters.AddRange(parameters.ToArray())
+                    connection.Open()
+                    command.ExecuteNonQuery()
+                End Using
+            End Using
+        Catch ex As Exception
+            Return False
+        End Try
+        Return True
+    End Function
+
+    'Actualizar cita
+    Public Function updateCita(ByRef cita As Cita) As String
+        Try
+            Dim sql As String = "UPDATE Citas SET 
+                                    IdPaciente = @IdPaciente,
+                                    IdDoctor = @IdDoctor,
+                                    FechaCita = @FechaCita,
+                                    HoraCita = @HoraCita,
+                                    Motivo = @Motivo
+                                 WHERE IdCita = @IdCita"
+            Dim parameters As New List(Of SqlParameter) From {
+                New SqlParameter("@IdPaciente", cita.IdPaciente),
+                New SqlParameter("@IdDoctor", cita.IdDoctor),
+                New SqlParameter("@FechaCita", cita.FechaCita),
+                New SqlParameter("@HoraCita", cita.HoraCita),
+                New SqlParameter("@Motivo", cita.Motivo),
+                New SqlParameter("@IdCita", cita.IdCita)
+            }
+            Using connection As New SqlConnection(ConnectionString)
+                Using command As New SqlCommand(sql, connection)
+                    command.Parameters.AddRange(parameters.ToArray())
+                    connection.Open()
+                    command.ExecuteNonQuery()
+                End Using
+            End Using
+        Catch ex As Exception
+            Return "Error al actualizar la cita: " & ex.Message
+        End Try
+        Return "Cita actualizada correctamente"
+    End Function
+
+    ' MÉTODO GENERAL: ExecuteScalar
+    Public Function ExecuteScalar(query As String, params As List(Of SqlParameter)) As Object
+        Dim result As Object = Nothing
+
+        Try
+            Using connection As New SqlConnection(ConnectionString)
+                Using command As New SqlCommand(query, connection)
+
+                    If params IsNot Nothing Then
+                        command.Parameters.AddRange(params.ToArray())
+                    End If
+
+                    connection.Open()
+                    result = command.ExecuteScalar()
+
+                End Using
+            End Using
+
+        Catch ex As Exception
+            result = Nothing
+        End Try
+
+        Return result
+    End Function
 
 
 End Class

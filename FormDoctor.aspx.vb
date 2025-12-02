@@ -9,6 +9,20 @@
         'Boton de actualizar invisible al cargar la página
         btnActualizar.Visible = False
 
+        ' Verificar si hay sesión activa
+        If Session("Usuario") Is Nothing OrElse Session("Rol") Is Nothing Then
+            Response.Redirect("~/Default.aspx")
+        End If
+
+        ' Verificar rol
+        If Session("Rol").ToString() <> "Administrador" Then
+            ' Redirigir a Default si no es administrador
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+            "showError('Acceso denegado. Solo administradores pueden entrar aquí.');", True)
+            Response.Redirect("~/Default.aspx")
+        End If
+
+
     End Sub
 
 

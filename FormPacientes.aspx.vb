@@ -9,6 +9,20 @@
         'Boton de actualizar invisible al cargar la página
         btnActualizar.Visible = False
 
+        ' Verificar si hay sesión activa
+        If Session("Usuario") Is Nothing OrElse Session("Rol") Is Nothing Then
+            Response.Redirect("~/Default.aspx")
+        End If
+
+        ' Verificar rol
+        If Session("Rol").ToString() <> "Administrador" Then
+            ' Redirigir a Default si no es administrador
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+            "showError('Acceso denegado. Solo administradores pueden entrar aquí.');", True)
+            Response.Redirect("~/Default.aspx")
+        End If
+
+
     End Sub
 
     'Metodo para eliminar paciente
@@ -236,6 +250,7 @@
     End Sub
 
     Protected Sub gvPacientes_RowDataBound(sender As Object, e As GridViewRowEventArgs)
+
         If e.Row.RowType = DataControlRowType.DataRow Then
             Dim btnEliminar As LinkButton = CType(e.Row.Cells(8).Controls(0), LinkButton)
             If btnEliminar.CommandName = "Delete" Then
