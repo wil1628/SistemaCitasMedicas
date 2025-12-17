@@ -45,7 +45,7 @@
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" id="navLogin" runat="server" href="~/Auth/FormLogin.aspx">Login</a></li>
                         <li class="nav-item"><a class="nav-link" id="navRegistro" runat="server" href="~/Auth/FormRegistro.aspx">Registrarse</a></li>
-                        <li class="nav-item"><a class="nav-link" id="navPerfil" runat="server" href="FormCitas.aspx">Perfil</a></li>
+                        <li class="nav-item"><a class="nav-link" id="navPerfil" runat="server" href="FormPerfil.aspx">Perfil</a></li>
                         <li class="nav-item"><a class="nav-link" id="navLogout" runat="server" href="Logout.aspx">Cerrar Sesión</a></li>
                     </ul>
                 </div>

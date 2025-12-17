@@ -15,6 +15,7 @@
             ' Guardar en sesión
             Session("Usuario") = usuarioObj.NombreUsuario
             Session("Rol") = usuarioObj.Rol
+            Session("IdPaciente") = usuarioObj.IdUsuario
 
             ' Mensaje de éxito con SweetAlert
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",

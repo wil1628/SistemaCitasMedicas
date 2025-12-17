@@ -17,9 +17,7 @@ Public Class UserDB
     End Function
 
 
-    ' ===============================
     ' REGISTRAR USUARIO
-    ' ===============================
     Public Function RegisterUser(usuario As Usuario) As String
         Try
             Using conn As New SqlConnection(ConnectionString)
@@ -47,10 +45,7 @@ Public Class UserDB
         End Try
     End Function
 
-
-    ' ===============================
     ' VALIDAR LOGIN
-    ' ===============================
     Public Function ValidateLogin(email As String, password As String) As Boolean
         Try
             Using conn As New SqlConnection(ConnectionString)
@@ -75,9 +70,7 @@ Public Class UserDB
     End Function
 
 
-    ' ===============================
     ' OBTENER USUARIO POR EMAIL
-    ' ===============================
     Public Function GetUser(email As String) As Usuario
         Dim usuarioObj As New Usuario()
 
@@ -113,9 +106,7 @@ Public Class UserDB
     End Function
 
 
-    ' ===============================
     ' OBTENER ID POR EMAIL
-    ' ===============================
     Public Function ObtenerIdUsuarioPorEmail(email As String) As Integer
         Using conn As New SqlConnection(ConnectionString)
             Dim query As String = "SELECT IdUsuario FROM Usuario WHERE Email=@Email"
@@ -133,5 +124,32 @@ Public Class UserDB
 
         Return 0
     End Function
+
+    Public Function getCitasPorPaciente(idPaciente As Integer) As DataTable
+        Dim dt As New DataTable()
+
+        Dim sql As String = "SELECT 
+                            c.IdCita,
+                            d.Nombre AS Doctor,
+                            c.FechaCita,
+                            c.HoraCita,
+                            c.Motivo
+                         FROM Citas c
+                         INNER JOIN Doctores d ON c.IdDoctor = d.IdDoctor
+                         WHERE c.IdPaciente = @IdPaciente
+                         ORDER BY c.FechaCita, c.HoraCita"
+
+        Using conn As New SqlConnection(ConnectionString)
+            Using cmd As New SqlCommand(sql, conn)
+                cmd.Parameters.AddWithValue("@IdPaciente", idPaciente)
+                Using da As New SqlDataAdapter(cmd)
+                    da.Fill(dt)
+                End Using
+            End Using
+        End Using
+
+        Return dt
+    End Function
+
 
 End Class

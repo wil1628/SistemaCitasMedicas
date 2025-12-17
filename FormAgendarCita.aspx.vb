@@ -55,15 +55,15 @@ Public Class FormAgendarCita
         }
 
         ' Guardar cita
-        Dim resultado As String = db.createCita(cita)
+        Dim resultado As Boolean = db.createCita(cita)
 
-        If resultado.Contains("correctamente") Then
+        If resultado Then
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
-                "showSuccess('Cita agendada correctamente');", True)
+        "showSuccess('Cita agendada correctamente');", True)
             LimpiarCampos()
         Else
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
-                "showError('Error al agendar la cita');", True)
+        "showError('Error al agendar la cita');", True)
         End If
     End Sub
 

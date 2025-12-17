@@ -268,25 +268,24 @@ Public Class DataBaseHelper
     Public Function createCita(cita As Cita) As Boolean
         Try
             Dim sql As String = "INSERT INTO Citas(IdPaciente, IdDoctor, FechaCita, HoraCita, Motivo)
-                                 VALUES(@IdPaciente, @IdDoctor, @FechaCita, @HoraCita, @Motivo)"
-            Dim parameters As New List(Of SqlParameter) From {
-                New SqlParameter("@IdPaciente", cita.IdPaciente),
-                New SqlParameter("@IdDoctor", cita.IdDoctor),
-                New SqlParameter("@FechaCita", cita.FechaCita),
-                New SqlParameter("@HoraCita", cita.HoraCita),
-                New SqlParameter("@Motivo", cita.Motivo)
-            }
+                             VALUES(@IdPaciente, @IdDoctor, @FechaCita, @HoraCita, @Motivo)"
+
             Using connection As New SqlConnection(ConnectionString)
                 Using command As New SqlCommand(sql, connection)
-                    command.Parameters.AddRange(parameters.ToArray())
+                    command.Parameters.AddWithValue("@IdPaciente", cita.IdPaciente)
+                    command.Parameters.AddWithValue("@IdDoctor", cita.IdDoctor)
+                    command.Parameters.AddWithValue("@FechaCita", cita.FechaCita)
+                    command.Parameters.AddWithValue("@HoraCita", cita.HoraCita)
+                    command.Parameters.AddWithValue("@Motivo", cita.Motivo)
+
                     connection.Open()
-                    command.ExecuteNonQuery()
+                    Return command.ExecuteNonQuery() > 0
                 End Using
             End Using
+
         Catch ex As Exception
             Return False
         End Try
-        Return True
     End Function
 
     'Eliminar cita

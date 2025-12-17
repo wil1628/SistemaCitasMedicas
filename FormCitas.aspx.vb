@@ -67,13 +67,25 @@ Public Class FormCitas
 
         If db.createCita(cita) Then
             lblMensaje.Text = "Cita agregada exitosamente."
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+                "showSuccess('Cita creada correctamente');", True)
             gvCitas.DataBind()
-            'LimpiarCampos()
+
+            'Limpiar campos
+            ddlDoctor.SelectedValue = ""
+            ddlPaciente.SelectedValue = ""
+            txtFecha.Text = ""
+            txtHora.Text = ""
+            txtMotivo.Text = ""
+            Editando.Value = ""
         Else
             lblMensaje.Text = "Error al agergar la cita."
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+                "showError('Error al crear la cita');", True)
         End If
 
         btnActualizar.Visible = False
+
     End Sub
 
     'Método para actualizar cita

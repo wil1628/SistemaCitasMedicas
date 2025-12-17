@@ -57,11 +57,15 @@
 
         If db.createDoctor(doctor) Then
             lblMensaje.Text = "Doctor agregado exitosamente."
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+                "showSuccess('Doctor agregado correctamente');", True)
             gvDoctores.DataBind()
             LimpiarCampos()
 
         Else
             lblMensaje.Text = "Error al agergar el doctor."
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+                "showError('Error al agregar al doctor');", True)
         End If
 
         'Boton de actualizar invisible
@@ -81,6 +85,8 @@
         Catch ex As Exception
 
             lblMensaje.Text = "Error al eliminar el doctor: " & ex.Message
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+                "showError('Error al eliminar el doctor');", True)
 
         End Try
 
@@ -181,9 +187,13 @@
             editando.Value = ""
 
             lblMensaje.Text = "Doctor actualizado correctamente."
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+                "showSuccess('Doctor agregado correctamente');", True)
 
         Catch ex As Exception
             lblMensaje.Text = "Error al actualizar el doctor: " & ex.Message
+            ScriptManager.RegisterStartupScript(Me, Me.GetType(), "alert",
+                "showError('Error al agregar al Doctor');", True)
         End Try
 
     End Sub
